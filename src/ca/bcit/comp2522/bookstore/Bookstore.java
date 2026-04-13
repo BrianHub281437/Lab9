@@ -1,6 +1,9 @@
 package ca.bcit.comp2522.bookstore;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
@@ -8,7 +11,9 @@ import java.util.stream.Stream;
  * has a main() method that demonstrates the Bookstore's functionality
  *
  * @author Brian Lau
- * @author Adam
+ *
+ * @author Adam Sehbboub
+ *
  * @version 1.0
  */
 
@@ -254,7 +259,9 @@ public class Bookstore
      */
     public String getLongest()
     {
-        String longestTitle = novels.getFirst().getTitle();
+
+        final String longestTitle;
+        longestTitle = novels.getFirst().getTitle();
 
         return filteredStream(novels)
                 .map(Novel::getTitle)
@@ -297,9 +304,9 @@ public class Bookstore
     public double whichPercentWrittenBetween(final int first,
                                              final int last)
     {
-        final int totalCount = novels.size();
+        final int totalCount;
+        totalCount = novels.size();
 
-        // Prevent division by 0
         if (totalCount == 0)
         {
             return NO_PERCENTAGE;
